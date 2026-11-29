@@ -12,6 +12,7 @@ Aplicação web full stack para **venda e aluguel de imóveis**, com interface e
 - [Funcionalidades Implementadas](#funcionalidades-implementadas)
 - [Stack e Ferramentas](#stack-e-ferramentas)
 - [Arquitetura e Estrutura](#arquitetura-e-estrutura)
+- [Princípios e Padrões de Projeto](#princípios-e-padrões-de-projeto)
 - [Pré-requisitos](#pré-requisitos)
 - [Como Executar](#como-executar)
 - [Variáveis de Ambiente](#variáveis-de-ambiente)
@@ -135,6 +136,28 @@ A interface é responsiva, com tema profissional (navy + azul + dourado), anima�
 └── README.md
 ```
 
+---
+---
+
+## Princípios e Padrões de Projeto
+
+Para minimizar alterações em cascata durante a evolução do sistema e garantir facilidade de manutenção, o projeto **Morada** aplicou os seguintes princípios e padrões de Engenharia de Software:
+
+### Princípios Aplicados
+
+* **Alta Coesão e Baixo Acoplamento (Separação de Responsabilidades):**
+  * **Backend (`backend/backend/`):** A API foi organizada em módulos independentes com responsabilidades únicas: rotas HTTP (`routes/auth.py`, `routes/user.py`, `routes/post.py`), validação e contratos de dados (`schemas.py`), modelos de persistência (`models/usuario.py`, `models/post.py`), regras de autorização (`auth.py`) e criptografia/JWT (`security.py`). Alterações nas regras de banco ou validação não exigem reescrever os endpoints.
+  * **Frontend (`frontend/src/`):** Separação clara entre páginas (`pages/`), componentes visuais reutilizáveis (`components/`), gerenciamento de sessão (`services/auth.jsx`, `services/tokenStorage.js`) e comunicação com a API (`services/mockApi.js`).
+* **DRY (Don't Repeat Yourself — Redução de Código Duplicado):**
+  * **Backend:** A verificação de autenticação e controle de acesso por papel (`administrador`, `proprietario`, `corretor`, `interessado`) foi centralizada na dependência reutilizável `exigir_tipo` (`backend/backend/auth.py`), evitando duplicação de verificações de segurança nas rotas protegidas.
+  * **Frontend:** Centralização do token JWT em `sessionStorage` (`services/tokenStorage.js`) e reutilização do componente `PropertyCard` tanto na vitrine da `Home` quanto na `BuscaComprador` e no comparador de imóveis.
+
+### Padrões de Projeto Utilizados
+
+* **Strategy (`frontend/src/utils/filtroImoveisStrategy.js`):** Aplicado para encapsular diferentes critérios de filtragem e ordenação de imóveis (por menor/maior preço, aluguel ou venda) em funções independentes. Isso elimina cadeias extensas de `if/else` nos componentes de interface e permite adicionar novos critérios de busca sem modificar o código existente (Princípio Aberto/Fechado).
+* **Observer / Reatividade de Estado (`frontend/src/services/auth.jsx`):** Implementado via `AuthContext` (Context API do React) para notificar automaticamente os componentes inscritos (`Navbar`, guards de rota e painéis por papel) sempre que o estado de autenticação do usuário muda (login ou logout).
+* **Adapter / Facade de Integração (`frontend/src/services/mockApi.js`):** Isola as chamadas HTTP (`fetch`), a injeção automática do header `Authorization: Bearer <token>` e o tratamento padronizado de erros da API REST, desacoplando os componentes React dos detalhes de comunicação de rede.
+  
 ---
 
 ## Pré-requisitos
