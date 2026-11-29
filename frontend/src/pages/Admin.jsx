@@ -14,7 +14,7 @@ import { listarImoveis, removerImovel, atualizarImovel } from "../services/mockA
 import { lerToken } from "../services/tokenStorage.js";
 import { brl } from "../data/imoveis.js";
 
-const TIPOS = ["todos", "administrador", "proprietario", "corretor", "interessado"];
+const TIPOS = ["todos", "administrador", "proprietario", "interessado"];
 const SITUACOES = ["todos", "ativa", "inativa"];
 
 const NOVO_USUARIO = { nome: "", email: "", telefone: "", tipo_usuario: "interessado", situacao: "ativa", senha: "" };
@@ -286,7 +286,7 @@ export default function Admin() {
         <div className="container dashboard-header">
           <div>
             <h1>Painel Administrativo</h1>
-            <p>Gerencie usuários e a plataforma Morada.</p>
+            <p>Gerencie usuários e funcionalodades da Plataforma.</p>
           </div>
           <Link to="/" className="btn btn-ghost">Voltar ao início</Link>
         </div>
@@ -481,7 +481,6 @@ export default function Admin() {
                         <select value={usuarioForm.tipo_usuario} onChange={handleUsuarioChange("tipo_usuario")}>
                           <option value="administrador">Administrador</option>
                           <option value="proprietario">Proprietário</option>
-                          <option value="corretor">Corretor</option>
                           <option value="interessado">Interessado</option>
                         </select>
                       </div>
